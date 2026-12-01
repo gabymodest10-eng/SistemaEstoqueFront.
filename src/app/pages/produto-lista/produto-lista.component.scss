@@ -1,0 +1,104 @@
+.produto-lista-container {
+padding: 30px;
+background-color:#f4f6fa;
+min-height: 100vh;
+font-family: Arial, sans-serif;
+
+h1 {
+  color: #1d416f;
+  margin-bottom: 28px;
+  font-size: 25px;
+}
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  
+  th {
+   background-color: #1d416f;
+   color: white;
+   padding: 16px;
+   text-align: left;
+   font-size: 15px;
+  }
+  
+  td {
+   padding: 15px 16px;
+   border-bottom: 1px solid #e5e9f0;
+   color: #333333;
+  }
+  
+  tr:hover {
+    background-color: #f0f5fc;
+  }
+}
+
+button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #1761bd;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #104b91;
+  }
+}
+
+.janela-edicao {
+  margin-top: 25px;
+  padding: 25px;
+  max-width: 450px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+  
+  h2 {
+    color: #1d416f;
+    margin-top: 0;
+  }
+
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button {
+  margin-top: 20px;
+  margin-right: 8px;
+  
+}
+}
+
+@media (max-width: 600px) {
+  .produto-lista-container {
+    padding: 15px;
+  }
+  table {
+    font-size: 13px;
+
+    th, td {
+      padding: 10px 7px;
+    }
+  }
+}
+ 

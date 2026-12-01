@@ -1,0 +1,28 @@
+<div class="estoque-container">
+
+<h1>Consulta de Estoque</h1>
+
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Produto</th>
+<th>Quantidade disponível</th>
+</tr>
+</thead>
+
+<tbody>
+<tr *ngFor="let produto of produtos">
+<td>{{ produto.codigo }}</td>
+<td>{{ produto.nome }}</td>
+<td>{{ produto.quantidade}}</td>
+</tr>
+</tbody>
+</table>
+
+<p *ngIf="produtos.length === 0">
+Nenhum produto cadastrado.
+</p>
+
+</div>
+

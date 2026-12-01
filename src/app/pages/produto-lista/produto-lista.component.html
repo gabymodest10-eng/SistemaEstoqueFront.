@@ -1,0 +1,59 @@
+<div> Class="produto-lista-container">
+
+<h1>Produtos Cadastrados</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Quantidade</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let produto of produtos">
+            <td>{{ produto.codigo }}</td>
+            <td>{{ produto.nome }}</td>
+            <td>{{ produto.quantidade }}</td>
+            <td>
+            <button (click)="editarProduto(produto)">
+            Editar
+            </button>
+            </td>
+        </tr>
+        </tbody>
+</table>
+
+<p *ngIf="produtos.length === 0">
+Nenhum produto cadastrado.
+</p>
+
+<div *ngIf="produtoSelecionado" class="janela-edicao">
+
+<h2>Editar Produto</h2>
+
+<label>Nome:</label>
+<input
+type="text"
+[(ngModel)]="produtoSelecionado.nome"
+>
+
+<label>Quantidade:</label>
+<input
+type="number"
+[(ngModel)]="produtoSelecionado.quantidade"
+>
+
+<div> 
+<button (click)="salvarAlteracoes()">
+Salvar alterações
+</button>
+
+<button (click)="cancelarEdicao()">
+Cancelar
+</button>
+</div>
+</div>
+</div>

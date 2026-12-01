@@ -1,0 +1,40 @@
+<div class="cadastro-container">
+
+<h2>Cadastro de Produto</h2>
+
+<form [formGroup]="produtoForm" (ngSubmit)="cadastrarProduto()">
+
+<div class="campo">
+<label for="codigo">Código:</label>
+<input
+id="codigo"
+type="number"
+formControlName="codigo"
+placeholder="Digite o código do produto"
+/>
+</div>
+
+<div class="campo">
+<label for="nome">Nome:</label>
+<input
+id="nome"
+type="text"
+formControlName="nome"
+placeholder="Digite o nome do produto"
+/>
+</div>  
+
+<div class="campo">
+<label for="quantidade">Quantidade:</label>
+<input
+id="quantidade"
+type="number"
+formControlName="quantidade"
+placeholder="Digite a quantidade do produto"
+/>
+</div>  
+
+<button type="submit">Cadastrar produto</button>
+</form>
+
+</div>

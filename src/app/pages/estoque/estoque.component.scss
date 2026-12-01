@@ -1,0 +1,44 @@
+.estoque-container {
+min-height: 100vh;
+padding: 40px;
+background-color: #f4f6f9;
+
+h1 {
+    color: #263746;
+    margin-bottom: 25px;
+}
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+background-color: white;
+border-radius: 10px;
+overflow: hidden;
+}
+
+th,td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e1e5eb;
+}
+
+th {
+    background-color: #263746;
+    color:white;
+}
+
+td {
+ color: #475569;
+}
+
+p {
+ color:#64748b;
+ margin-top:20px;
+}
+
+@media (max-width:600px){
+.estoque-container{
+  padding: 20px;
+}
+}      
