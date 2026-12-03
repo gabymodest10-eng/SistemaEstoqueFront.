@@ -3,6 +3,9 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { ProdutoService } from '../../services/produto.service';
 
+import { ProdutoCadastroDTO } from '../../models/produto-cadastro.dto';
+import { ProdutoDTO } from '../../models/produto.dto';
+
 @Component({
   selector: 'app-produto-cadastro',
   templateUrl: './produto-cadastro.component.html',
@@ -15,7 +18,6 @@ export class ProdutoCadastroComponent implements OnInit {
   constructor(private produtoService: ProdutoService) { }
 
   ngOnInit(): void {
-
     this.produtoForm = new FormGroup({
       codigo: new FormControl('', [
         Validators.required,
@@ -30,29 +32,27 @@ export class ProdutoCadastroComponent implements OnInit {
         Validators.minLength(2)
       ])
     });
-
   }
 
   cadastrarProduto(): void {
 
     if (this.produtoForm.valid) {
-      console.log('Formulário válido:', this.produtoForm.valid);
-console.log('Valores:', this.produtoForm.value);
-console.log('Erros:', this.produtoForm.errors);
 
-Object.keys(this.produtoForm.controls).forEach(campo => {
-  console.log(campo, this.produtoForm.get(campo)?.errors);
-});
+      const produto: ProdutoCadastroDTO = {
+        codigo: Number(this.produtoForm.value.codigo),
+        nome: this.produtoForm.value.nome,
+        quantidade: Number(this.produtoForm.value.quantidade)
+      };
 
-      this.produtoService.cadastrarProduto(this.produtoForm.value).subscribe({
+      this.produtoService.cadastrarProduto(produto).subscribe({
 
-        next: (resposta) => {
+        next: (resposta: ProdutoDTO) => {
           console.log('Produto cadastrado:', resposta);
           alert('Produto cadastrado com sucesso!');
           this.produtoForm.reset();
         },
 
-        error: (erro) => {
+        error: (erro: unknown) => {
           console.error('Erro ao cadastrar produto:', erro);
           alert('Não foi possível cadastrar o produto.');
         }
@@ -63,7 +63,5 @@ Object.keys(this.produtoForm.controls).forEach(campo => {
       this.produtoForm.markAllAsTouched();
       alert('Preencha os campos obrigatórios corretamente.');
     }
-
   }
-
 }

@@ -1,30 +1,37 @@
-import {Injectable} from '@angular/core';
+
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable} from 'rxjs';
+import { Observable } from 'rxjs';
+
+import { ProdutoDTO } from '../models/produto.dto';
+import { ProdutoCadastroDTO } from '../models/produto-cadastro.dto';
 
 @Injectable({
   providedIn: 'root'
 })
-export class ProdutoService { 
+export class ProdutoService {
+
   private apiUrl = 'https://localhost:7096/Produto';
 
   constructor(private http: HttpClient) { }
 
-  listaProdutos(): Observable<any[]> {
-  return this.http.get<any[]>(this.apiUrl);
+  // Lista os produtos
+  listaProdutos(): Observable<ProdutoDTO[]> {
+    return this.http.get<ProdutoDTO[]>(this.apiUrl);
+  }
+
+  // Cadastra um produto
+  cadastrarProduto(produto: ProdutoCadastroDTO): Observable<ProdutoDTO> {
+    return this.http.post<ProdutoDTO>(this.apiUrl, produto);
+  }
+
+  // Altera um produto
+  alterarProduto(id: number, produto: ProdutoCadastroDTO): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/${id}`, produto);
+  }
+
+  // Exclui um produto
+  excluirProduto(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
 }
-
-  
-
-  cadastrarProduto(produto:any):Observable<any> {
-    return this.http.post<any>(this.apiUrl, produto);
-  }
-
-  alterarProduto(id: number, produto:any): Observable<any> {
-    return this.http.put<any>(`${this.apiUrl}/${id}`, produto);
-  }
-
-  excluirProduto(id: number): Observable<any> {
-    return this.http.delete<any>(`${this.apiUrl}/${id}`);
-  }
-} 

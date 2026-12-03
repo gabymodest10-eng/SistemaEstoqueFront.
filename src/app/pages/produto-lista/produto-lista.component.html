@@ -1,59 +1,81 @@
-<div> Class="produto-lista-container">
 
-<h1>Produtos Cadastrados</h1>
+<div class="produto-lista-container">
 
-<table>
+  <h1>Produtos Cadastrados</h1>
+
+  <!-- Campo de pesquisa -->
+  <div class="pesquisa-produto">
+    <input
+      type="text"
+      placeholder="Pesquisar por nome ou código..."
+      [(ngModel)]="termoPesquisa">
+  </div>
+
+  <!-- Tabela de produtos -->
+  <table>
     <thead>
-        <tr>
-            <th>Código</th>
-            <th>Nome</th>
-            <th>Quantidade</th>
-            <th>Ações</th>
-        </tr>
+      <tr>
+        <th>Código</th>
+        <th>Nome</th>
+        <th>Quantidade</th>
+        <th>Ações</th>
+      </tr>
     </thead>
 
     <tbody>
-        <tr *ngFor="let produto of produtos">
-            <td>{{ produto.codigo }}</td>
-            <td>{{ produto.nome }}</td>
-            <td>{{ produto.quantidade }}</td>
-            <td>
-            <button (click)="editarProduto(produto)">
+      <tr *ngFor="let produto of produtosFiltrados">
+        <td>{{ produto.codigo }}</td>
+        <td>{{ produto.nome }}</td>
+        <td>{{ produto.quantidade }}</td>
+
+        <td class="acoes">
+          <button
+            class="btn-editar"
+            (click)="editarProduto(produto)">
             Editar
-            </button>
-            </td>
-        </tr>
-        </tbody>
-</table>
+          </button>
 
-<p *ngIf="produtos.length === 0">
-Nenhum produto cadastrado.
-</p>
+          <button
+            class="btn-excluir"
+            (click)="excluirProduto(produto)">
+            Excluir
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 
-<div *ngIf="produtoSelecionado" class="janela-edicao">
+  <!-- Mensagem quando não encontrar produtos -->
+  <p *ngIf="produtosFiltrados.length === 0">
+    Nenhum produto encontrado.
+  </p>
 
-<h2>Editar Produto</h2>
+  <!-- Janela de edição -->
+  <div *ngIf="produtoSelecionado" class="janela-edicao">
 
-<label>Nome:</label>
-<input
-type="text"
-[(ngModel)]="produtoSelecionado.nome"
->
+    <h2>Editar Produto</h2>
 
-<label>Quantidade:</label>
-<input
-type="number"
-[(ngModel)]="produtoSelecionado.quantidade"
->
+    <label>Nome:</label>
+    <input
+      type="text"
+      [(ngModel)]="produtoSelecionado.nome">
 
-<div> 
-<button (click)="salvarAlteracoes()">
-Salvar alterações
-</button>
+    <label>Quantidade:</label>
+    <input
+      type="number"
+      [(ngModel)]="produtoSelecionado.quantidade">
 
-<button (click)="cancelarEdicao()">
-Cancelar
-</button>
+    <div>
+      <button (click)="salvarAlteracoes()">
+        Salvar alterações
+      </button>
+
+      <button (click)="cancelarEdicao()">
+        Cancelar
+      </button>
+    </div>
+
+  </div>
+
 </div>
-</div>
-</div>
+
