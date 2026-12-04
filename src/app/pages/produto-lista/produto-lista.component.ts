@@ -23,19 +23,25 @@ export class ProdutoListaComponent implements OnInit {
     this.carregarProdutos();
   }
 
-  // Busca os produtos na API
   carregarProdutos(): void {
     this.produtoService.listaProdutos().subscribe({
+
       next: (dados: ProdutoDTO[]) => {
         this.produtos = dados;
+        console.log('Produtos recebidos:', dados);
       },
+
       error: (erro: unknown) => {
         console.error('Erro ao carregar produtos:', erro);
+      },
+
+      complete: () => {
+        console.log('Consulta finalizada!');
       }
+
     });
   }
 
-  // Filtra os produtos pelo nome ou código
   get produtosFiltrados(): ProdutoDTO[] {
     const termo = this.termoPesquisa.trim().toLowerCase();
 
@@ -47,19 +53,15 @@ export class ProdutoListaComponent implements OnInit {
     });
   }
 
-  // Seleciona um produto para edição
   editarProduto(produto: ProdutoDTO): void {
     this.produtoSelecionado = { ...produto };
   }
 
-  // Cancela a edição
   cancelarEdicao(): void {
     this.produtoSelecionado = null;
   }
 
-  // Salva as alterações do produto
   salvarAlteracoes(): void {
-
     if (!this.produtoSelecionado) {
       return;
     }
@@ -74,13 +76,11 @@ export class ProdutoListaComponent implements OnInit {
       this.produtoSelecionado.id,
       produtoAtualizado
     ).subscribe({
-
       next: () => {
         alert('Produto atualizado com sucesso!');
         this.produtoSelecionado = null;
         this.carregarProdutos();
       },
-
       error: (erro: unknown) => {
         console.error('Erro ao atualizar produto:', erro);
         alert('Não foi possível atualizar o produto. Por favor, entre em contato com o suporte.');
@@ -88,9 +88,7 @@ export class ProdutoListaComponent implements OnInit {
     });
   }
 
-  // Exclui um produto
   excluirProduto(produto: ProdutoDTO): void {
-
     const confirmar = confirm(
       `Deseja realmente excluir o produto ${produto.nome}?`
     );
@@ -100,17 +98,14 @@ export class ProdutoListaComponent implements OnInit {
     }
 
     this.produtoService.excluirProduto(produto.id).subscribe({
-
       next: () => {
         alert('Produto excluído com sucesso!');
         this.carregarProdutos();
       },
-
       error: (erro: unknown) => {
         console.error('Erro ao excluir produto:', erro);
         alert('Não foi possível excluir o produto.');
       }
     });
   }
-
 }
